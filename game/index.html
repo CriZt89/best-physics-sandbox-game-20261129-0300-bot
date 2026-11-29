@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKYFORGE YARD — Build, Break, Fly</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="brand-mark">▲</span> SKYFORGE <b>YARD</b></div>
+    <div id="level-tabs" role="tablist" aria-label="Levels"></div>
+    <div id="score-box">
+      <span id="score-label">SCORE</span><span id="score-value">0</span>
+      <span id="timer-label">TIME</span><span id="timer-value">0:00</span>
+    </div>
+  </header>
+
+  <div id="toolbar" role="toolbar" aria-label="Build tools">
+    <div class="tool-group" id="part-tools"></div>
+    <div class="tool-sep"></div>
+    <div class="tool-group">
+      <button class="action-btn go" id="btn-drive" title="Test / Drive (Space)">▶ TEST / DRIVE</button>
+      <button class="action-btn" id="btn-quake" title="Shake the ground (Q)">〰 QUAKE</button>
+      <button class="action-btn" id="btn-reset" title="Rebuild this level (R)">↺ RESET</button>
+      <button class="action-btn" id="btn-clear" title="Clear everything you built">✕ CLEAR</button>
+      <button class="action-btn" id="btn-sound" title="Sound on/off">♪ SOUND</button>
+      <button class="action-btn" id="btn-help" title="How to play (H)">? HELP</button>
+    </div>
+  </div>
+
+  <div id="stage-wrap">
+    <canvas id="stage" width="1280" height="720"></canvas>
+    <div id="goal-banner" class="hidden">
+      <div id="goal-title">LEVEL GOAL</div>
+      <div id="goal-text"></div>
+      <div id="goal-sub"></div>
+    </div>
+    <div id="win-banner" class="hidden">
+      <div id="win-title">★ LEVEL COMPLETE ★</div>
+      <div id="win-score"></div>
+      <div id="win-stars"></div>
+      <button id="btn-next" class="action-btn go">NEXT LEVEL ▶</button>
+    </div>
+    <div id="help-overlay" class="hidden">
+      <h2>HOW TO PLAY</h2>
+      <p><b>Build:</b> pick a part from the toolbar, then click or drag on the yard.
+      Beams, planks and ropes snap to nearby joints — drag from one joint to another
+      to connect them. Click a joint with the PIN tool to anchor it to the sky.</p>
+      <p><b>Test:</b> press <b>TEST / DRIVE</b> (Space) — carts roll, rockets fire,
+      balloons lift. Watch the stress: beams glow red before they snap!</p>
+      <p><b>Goals:</b> Level 1 — drive the cart across your bridge to the flag.
+      Level 2 — build a tower past the height line, then survive the quake.
+      Level 3 — lift the crate up to the sky flag with balloons and rockets.
+      Sandbox — free build, no goal, no budget.</p>
+      <p><b>Keys:</b> 1–9,0 pick tools · Space test/drive · Q quake · R reset · Del clear · H help</p>
+      <button id="btn-close-help" class="action-btn go">GOT IT</button>
+    </div>
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <footer id="statusbar">
+    <span id="status-tool">Tool: Beam</span>
+    <span id="status-parts">Parts: 0 / 40</span>
+    <span id="status-hint">Drag on the yard to build a beam. Snap to the glowing joints.</span>
+    <span id="status-credit">SKYFORGE YARD — an original physics sandbox</span>
+  </footer>
+</div>
+<script src="js/prng.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/parts.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/input.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
